@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Emergencia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .title {
+            color: #333;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="tel"], input[type="text"], textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        input[type="tel"]:focus, input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .emergency-button {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(238, 90, 36, 0.4);
+            margin: 20px 0;
+            width: 100%;
+            animation: pulse 2s infinite;
+        }
+
+        .emergency-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(238, 90, 36, 0.6);
+        }
+
+        .emergency-button:active {
+            transform: translateY(0);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(238, 90, 36, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(238, 90, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(238, 90, 36, 0); }
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status.info {
+            background: rgba(52, 152, 219, 0.1);
+            color: #2980b9;
+            border: 2px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .status.success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border: 2px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status.error {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border: 2px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            border-top-color: #667eea;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            border-left: 4px solid #667eea;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 24px;
+            }
+            
+            .emergency-button {
+                font-size: 18px;
+                padding: 18px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🚨 App de Emergencia</h1>
+        
+        <div class="input-group">
+            <label for="phoneNumber">📱 Número de emergencia:</label>
+            <input type="tel" id="phoneNumber" placeholder="+1234567890" />
+        </div>
+        
+        <div class="input-group">
+            <label for="customMessage">💬 Mensaje personalizado:</label>
+            <textarea id="customMessage" placeholder="¡Emergencia! Necesito ayuda inmediata..."></textarea>
+        </div>
+        
+        <button class="emergency-button" id="emergencyBtn">
+            ⚠️ EMERGENCIA ⚠️
+        </button>
+        
+        <div class="status info" id="status">
+            Ingresa tu número de emergencia y presiona el botón en caso de necesidad
+        </div>
+        
+        <div class="instructions">
+            <strong>📋 Instrucciones:</strong><br>
+            • Permite el acceso a tu ubicación cuando se solicite<br>
+            • El mensaje incluirá tu ubicación exacta<br>
+            • Funciona mejor con conexión a internet
+        </div>
+    </div>
+
+    <script>
+        let isProcessing = false;
+
+        // Cargar datos guardados
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedPhone = localStorage.getItem('emergencyPhone');
+            const savedMessage = localStorage.getItem('emergencyMessage');
+            
+            if (savedPhone) document.getElementById('phoneNumber').value = savedPhone;
+            if (savedMessage) document.getElementById('customMessage').value = savedMessage;
+        });
+
+        // Guardar datos cuando cambian
+        document.getElementById('phoneNumber').addEventListener('input', function() {
+            localStorage.setItem('emergencyPhone', this.value);
+        });
+
+        document.getElementById('customMessage').addEventListener('input', function() {
+            localStorage.setItem('emergencyMessage', this.value);
+        });
+
+        document.getElementById('emergencyBtn').addEventListener('click', function() {
+            if (isProcessing) return;
+            sendEmergencyAlert();
+        });
+
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.className = `status ${type}`;
+            status.innerHTML = message;
+        }
+
+        function sendEmergencyAlert() {
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const customMessage = document.getElementById('customMessage').value.trim();
+
+            if (!phoneNumber) {
+                updateStatus('❌ Por favor ingresa un número de teléfono', 'error');
+                return;
+            }
+
+            isProcessing = true;
+            updateStatus('<div class="loading"></div>Obteniendo tu ubicación...', 'info');
+
+            if (!navigator.geolocation) {
+                updateStatus('❌ Tu dispositivo no soporta geolocalización', 'error');
+                isProcessing = false;
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const accuracy = Math.round(position.coords.accuracy);
+                    
+                    const message = createMessage(customMessage, lat, lng, accuracy);
+                    sendMessage(phoneNumber, message);
+                },
+                function(error) {
+                    let errorMsg = 'Error al obtener ubicación: ';
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMsg += 'Permisos denegados. Permite el acceso a ubicación.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMsg += 'Ubicación no disponible.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMsg += 'Tiempo agotado.';
+                            break;
+                        default:
+                            errorMsg += 'Error desconocido.';
+                    }
+                    updateStatus(`❌ ${errorMsg}`, 'error');
+                    isProcessing = false;
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 300000
+                }
+            );
+        }
+
+        function createMessage(customMsg, lat, lng, accuracy) {
+            const baseMessage = customMsg || '🚨 ¡EMERGENCIA! Necesito ayuda inmediata.';
+            const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+            const timestamp = new Date().toLocaleString('es-ES');
+            
+            return `${baseMessage}
+
+📍 MI UBICACIÓN:
+${mapsUrl}
+
+📊 Coordenadas: ${lat.toFixed(6)}, ${lng.toFixed(6)}
+🎯 Precisión: ±${accuracy}m
+🕐 Hora: ${timestamp}
+
+⚠️ Este es un mensaje automático de emergencia`;
+        }
+
+        function sendMessage(phoneNumber, message) {
+            // Crear enlaces para diferentes aplicaciones
+            const smsUrl = `sms:${phoneNumber}?body=${encodeURIComponent(message)}`;
+            const whatsappUrl = `https://wa.me/${phoneNumber.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+            
+            updateStatus(`✅ Mensaje preparado. Elige cómo enviarlo:
+                <br><br>
+                <button onclick="window.open('${smsUrl}', '_blank')" style="margin: 5px; padding: 10px 15px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">📱 Enviar SMS</button>
+                <button onclick="window.open('${whatsappUrl}', '_blank')" style="margin: 5px; padding: 10px 15px; background: #25D366; color: white; border: none; border-radius: 5px; cursor: pointer;">💬 WhatsApp</button>
+                <button onclick="copyToClipboard('${message.replace(/'/g, "\\'")}'); updateStatus('📋 Mensaje copiado al portapapeles', 'success')" style="margin: 5px; padding: 10px 15px; background: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer;">📋 Copiar</button>`, 'success');
+            
+            isProcessing = false;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                console.log('Texto copiado al portapapeles');
+            }).catch(function(err) {
+                console.error('Error al copiar: ', err);
+            });
+        }
+
+        // Prevenir zoom en doble tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
